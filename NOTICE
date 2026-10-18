@@ -1,0 +1,28 @@
+ResolveIO DeepSeek V4.1 Flash 1017 TensorFold / 2× DGX Spark deployment recipe
+Copyright 2026 ResolveIO contributors
+
+Original ResolveIO scripts and documentation: Apache License 2.0 (LICENSE).
+No upstream engine, model weights or container image is redistributed here.
+
+The shared-pool patch modifies Jay Leaton's MIT-licensed DeepSeek TensorFold
+family. Retain his copyright and MIT notice (LICENSES/Jay-Leaton-MIT.txt) in
+modified engine distributions. The surrounding TensorFold project retains its
+own Apache-2.0/MIT/third-party notices; this repo does not relicense it.
+
+Fetched, separate third-party components retain their own terms:
+- DeepSeek: DeepSeek-V4.1-Flash-1017 base weights and reference code (MIT).
+- LibertAIDAI: DeepSeek-V4.1-Flash-1017-EXL3-2.9bpw weights (MIT model card).
+- Ash Hart / TensorFold: inference engine and bundled notices.
+- Jay Leaton: deepseek-v41-tensorfold-spark recipe, patches and packer
+  (Apache-2.0 project; MIT DeepSeek family), upstream LICENSE/NOTICE apply.
+- MiaAI-Lab: two-Spark kit and separately fetched chat_template.jinja.
+  Its current kit is AGPL-3.0; historical MIT contributions retain that notice.
+  setup.py preserves its LICENSE beside the fetched template. Do not relabel
+  the template as ResolveIO Apache-2.0 code.
+- NVIDIA base images, libraries, ExLlamaV3, xgrammar and other dependencies
+  retain their respective licenses.
+
+Related acknowledgement: LakyFx's 1017 EXL3 3.5-bpw TensorFold effort is linked
+in README.md; those TP3 weights were not used for this measured TP2 deployment.
+
+See provenance.json for exact recipe pins and README.md for attribution links.

@@ -1,0 +1,73 @@
+--- a/src/tensorfold/families/deepseek_v41/cuda/memory.py
++++ b/src/tensorfold/families/deepseek_v41/cuda/memory.py
+@@ -26,7 +26,7 @@
+ from collections.abc import Callable, Sequence
+ from dataclasses import dataclass, field
+ 
+-from .pool import pool_bytes
++from .pool import pool_bytes, families
+ from .state import slot_bytes
+ from .topology import Topology
+ 
+@@ -88,10 +88,15 @@
+ 
+ 
+ def budget(topo: Topology, pack: str = "mia29", *, rank: int = 0, streams: int = 4, context: int = 300_000,
+-           index_kv: str = "bf16", workspace: Workspace | None = None, available: float = AVAILABLE) -> Budget:
++           index_kv: str = "bf16", workspace: Workspace | None = None, available: float = AVAILABLE,
++           pool_token_count: int | None = None) -> Budget:
+     workspace = workspace or Workspace()
+     w = PACKS[pack][0] - (VISION if rank == 1 else 0.0)
+-    return Budget(pack, rank, streams, context, index_kv, w, pool_bytes(topo, streams, context, index_kv) / GiB,
++    if pool_token_count is not None and (not isinstance(pool_token_count, int) or pool_token_count <= 0):
++        raise ValueError("pool_token_count must be a positive integer")
++    pool = pool_bytes(topo, streams, context, index_kv) if pool_token_count is None else sum(
++        f.row_bytes * (pool_token_count // f.ratio) for f in families(topo, index_kv))
++    return Budget(pack, rank, streams, context, index_kv, w, pool / GiB,
+                   streams * slot_bytes(topo).total / GiB, workspace.total, RUNTIME, available)
+ 
+ 
+@@ -619,7 +624,8 @@
+ 
+ 
+ def load_check(topo: Topology, pack: str = "mia29", *, rank: int = 0, streams: int = 4, context: int = 300_000,
+-               index_kv: str = "bf16", session_ram_gib: float = 0.5, available: float = AVAILABLE) -> Budget:
++               index_kv: str = "bf16", session_ram_gib: float = 0.5, available: float = AVAILABLE,
++               pool_token_count: int | None = None) -> Budget:
+     """The load-time budget with the session store's RAM tier: raises when the floor would fall under the hard floor
+     (start fewer streams, a shorter context, or a smaller pack)."""
+ 
+@@ -628,10 +634,10 @@
+     target, hard = floor_settings()
+     big = pf4k.extra_gib(pf4k.window()) if pf4k.active() else 0.0     # G16 4K: beyond the 2,048-row workspace
+     b = budget(topo, pack, rank=rank, streams=streams, context=context, index_kv=index_kv,
+-               available=available - session_ram_gib - big)
++               available=available - session_ram_gib - big, pool_token_count=pool_token_count)
+     if b.floor < hard:
+         raise ValueError(f"{streams} x {context} on rank {rank} leaves {b.floor:.2f} GiB, under the {hard} GiB hard "
+-                         f"floor ({HARD_ENV}); fit: {max_streams(topo, pack, context, hard)} stream(s)")
++                         f"floor ({HARD_ENV}); fit: {max_streams(topo, pack, context, hard, pool_token_count=pool_token_count)} stream(s)")
+     if b.floor < target:
+         print(f"[tensorfold] memory: floor {b.floor:.2f} GiB is under the {target} GiB target ({FLOOR_ENV})",
+               flush=True)
+--- a/src/tensorfold/families/deepseek_v41/cuda/stack.py
++++ b/src/tensorfold/families/deepseek_v41/cuda/stack.py
+@@ -51,15 +51,14 @@
+           device: Any = "cuda", image: str = "", quiet: bool = False, start: bool = True) -> tuple[Batcher, Host]:
+     mode = mode_from_env()
+     index_kv = os.environ.get("TF_DSV41_INDEX_KV", "bf16").strip() or "bf16"
++    from . import tree as TR
++    tokens = pool_mod.settings(slots, context) + TR.pool_tokens(slots, pool_mod.PAGE)
+     try:
+         memory.load_check(topo, os.environ.get("TF_DSV41_PACK", "mia29"), rank=rank, streams=slots, context=context,
+-                          index_kv=index_kv,
++                          index_kv=index_kv, pool_token_count=tokens + pool_mod.PAGE,  # physical null page included
+                           session_ram_gib=int(os.environ.get("TF_DSV41_SESSION_RAM_MIB", "256") or 256) / 1024)
+     except KeyError:
+         pass                                            # an unknown pack name: no budget to check against
+-    from . import tree as TR
+-
+-    tokens = pool_mod.settings(slots, context) + TR.pool_tokens(slots, pool_mod.PAGE)  # + the tree's private pages
+     pool = pool_mod.Pool(topo, tokens, index_kv=index_kv, device=device)
+     from . import prefill_mm
+ 

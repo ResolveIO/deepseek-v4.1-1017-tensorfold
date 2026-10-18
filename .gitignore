@@ -1,0 +1,12 @@
+config/pair.json
+assets/
+upstream/
+results/
+__pycache__/
+*.pyc
+.env
+*.log
+*.safetensors
+*.bin
+*.tar
+*.tar.gz

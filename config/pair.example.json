@@ -1,0 +1,33 @@
+{
+  "name": "deepseek-1017-tf",
+  "image": "deepseek-1017-tensorfold:local",
+  "master": "10.0.0.1",
+  "master_port": 29571,
+  "host": "127.0.0.1",
+  "port": 8888,
+  "model_name": "DeepSeek-v4.1-Flash-EXL3",
+  "context": 1048576,
+  "pool_tokens": 1048576,
+  "parallel": 4,
+  "max_tokens": 65536,
+  "nodes": [
+    {
+      "model": "/srv/deepseek-1017/model",
+      "engram": "/srv/deepseek-1017/engram-r0",
+      "prepared": "/srv/deepseek-1017/prepared-r0",
+      "state": "/srv/deepseek-1017/state-r0",
+      "cache": "/srv/deepseek-1017/cache-r0",
+      "interface": "REPLACE_WITH_HEAD_CX7_NETDEV",
+      "hca": "REPLACE_WITH_HEAD_ROCE_HCA"
+    },
+    {
+      "model": "/srv/deepseek-1017/model",
+      "engram": "/srv/deepseek-1017/engram-r1",
+      "prepared": "/srv/deepseek-1017/prepared-r1",
+      "state": "/srv/deepseek-1017/state-r1",
+      "cache": "/srv/deepseek-1017/cache-r1",
+      "interface": "REPLACE_WITH_WORKER_CX7_NETDEV",
+      "hca": "REPLACE_WITH_WORKER_ROCE_HCA"
+    }
+  ]
+}

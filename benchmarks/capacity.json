@@ -1,0 +1,62 @@
+{
+  "verified_at": "2026-10-18T05:10:11.308838+00:00",
+  "dsh_per_thread_context": 262144,
+  "aggregate_context": 1048576,
+  "health": {
+    "ok": true,
+    "mode": "basic",
+    "uptime_s": 65.2,
+    "inflight": 0,
+    "oldest_s": 0.0,
+    "idle_s": 23.6,
+    "requests": 5,
+    "errors": 0,
+    "backend": "tensorfold",
+    "busy": false,
+    "requests_running": 0,
+    "requests_total": 5,
+    "prompt_tokens_total": 78,
+    "completion_tokens_total": 642,
+    "prefill_seconds_total": 0,
+    "decode_seconds_total": 22.7279,
+    "cached_tokens_total": 0,
+    "rounds_total": 386,
+    "drafted_total": 0,
+    "accepted_total": 0,
+    "streams": {
+      "decoding": 0,
+      "prefilling": 0,
+      "max": 4
+    },
+    "context_length": 1048576
+  },
+  "full_capacity_prefill_stress_tested": false,
+  "downloads": false,
+  "launcher_sha256": "4cb4b4f4fff7299fa2abf038f7f50f8cd8765cb0beea24079bca1ab1e9c7ffce",
+  "node_count": 2,
+  "rank_config": {
+    "context": 1048576,
+    "parallel": 4,
+    "shared_pool_tokens": 1048576
+  },
+  "four_short_requests_peak_running": 4,
+  "short_requests": [
+    {
+      "tokens": 160,
+      "elapsed_s": 5.829
+    },
+    {
+      "tokens": 160,
+      "elapsed_s": 5.901
+    },
+    {
+      "tokens": 160,
+      "elapsed_s": 5.919
+    },
+    {
+      "tokens": 160,
+      "elapsed_s": 5.909
+    }
+  ],
+  "four_short_request_proof_pass": true
+}

@@ -1,0 +1,65 @@
+{
+  "label": "tensorfold-full-unpruned",
+  "endpoint": "http://HEAD:PORT",
+  "model": "DeepSeek-V4.1-Flash-TF",
+  "solo": [
+    {
+      "kind": "prose",
+      "tokens": 400,
+      "ttft_s": 0.313,
+      "decode_tok_s": 44.77,
+      "elapsed_s": 9.226,
+      "output_sha256": "d8008abd89924c6b800c9695a1a5acbd28f92985bd420b6ba5738a442f66b9a3",
+      "complete": true
+    },
+    {
+      "kind": "code",
+      "tokens": 400,
+      "ttft_s": 0.32,
+      "decode_tok_s": 79.51,
+      "elapsed_s": 5.339,
+      "output_sha256": "cab0d94af374e9476470468f69c3beb2047f321bc2e173e8b02c9b9cf9992142",
+      "complete": true
+    }
+  ],
+  "concurrent": [
+    {
+      "kind": "prose",
+      "tokens": 256,
+      "ttft_s": 0.259,
+      "decode_tok_s": 20.37,
+      "elapsed_s": 12.775,
+      "output_sha256": "54a7f5ec2195b4698e04550e6b44c24c9bf6a8681426e136df068655259cf786",
+      "complete": true
+    },
+    {
+      "kind": "code",
+      "tokens": 256,
+      "ttft_s": 3.142,
+      "decode_tok_s": 43.47,
+      "elapsed_s": 9.009,
+      "output_sha256": "f3e99106c8dc11d687717cafefe3b8fd35748101ede719f488ac5eecb4432a04",
+      "complete": true
+    },
+    {
+      "kind": "prose",
+      "tokens": 256,
+      "ttft_s": 3.142,
+      "decode_tok_s": 26.39,
+      "elapsed_s": 12.804,
+      "output_sha256": "54a7f5ec2195b4698e04550e6b44c24c9bf6a8681426e136df068655259cf786",
+      "complete": true
+    },
+    {
+      "kind": "code",
+      "tokens": 256,
+      "ttft_s": 3.141,
+      "decode_tok_s": 43.47,
+      "elapsed_s": 9.008,
+      "output_sha256": "f3e99106c8dc11d687717cafefe3b8fd35748101ede719f488ac5eecb4432a04",
+      "complete": true
+    }
+  ],
+  "concurrent_wall_s": 12.807,
+  "concurrent_end_to_end_aggregate_tok_s": 79.96
+}

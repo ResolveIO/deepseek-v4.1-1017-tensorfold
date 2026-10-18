@@ -1,0 +1,65 @@
+{
+  "label": "vllm-stock-1017-k3",
+  "endpoint": "http://HEAD:PORT",
+  "model": "DeepSeek-v4.1-Flash-EXL3",
+  "solo": [
+    {
+      "kind": "prose",
+      "tokens": 400,
+      "ttft_s": 9.436,
+      "decode_tok_s": 21.51,
+      "elapsed_s": 27.983,
+      "output_sha256": "5efbbd99014adceb35aabfa27135714c733d38d3d0480846d74abcda6718b86c",
+      "complete": true
+    },
+    {
+      "kind": "code",
+      "tokens": 400,
+      "ttft_s": 4.241,
+      "decode_tok_s": 36.57,
+      "elapsed_s": 15.15,
+      "output_sha256": "f1320b8921dcf977d2c16ffef6fef0aa66366ac73dc2933319bc84772d641869",
+      "complete": true
+    }
+  ],
+  "concurrent": [
+    {
+      "kind": "prose",
+      "tokens": 256,
+      "ttft_s": 4.204,
+      "decode_tok_s": 8.41,
+      "elapsed_s": 34.515,
+      "output_sha256": "168614acf800445da76155e98d5fba98196375c0ce4fad153219b1349c050623",
+      "complete": true
+    },
+    {
+      "kind": "code",
+      "tokens": 256,
+      "ttft_s": 4.203,
+      "decode_tok_s": 9.74,
+      "elapsed_s": 30.372,
+      "output_sha256": "c9bb2f06a7e2669facbcc830bf7565e15ee8e276f468382297732c0fda27df85",
+      "complete": true
+    },
+    {
+      "kind": "prose",
+      "tokens": 256,
+      "ttft_s": 4.203,
+      "decode_tok_s": 8.41,
+      "elapsed_s": 34.515,
+      "output_sha256": "b0b757c24f2baece36fe3dce8dac0162fd7dadcff9ea3b487fc39412547ea541",
+      "complete": true
+    },
+    {
+      "kind": "code",
+      "tokens": 256,
+      "ttft_s": 4.203,
+      "decode_tok_s": 10.09,
+      "elapsed_s": 29.476,
+      "output_sha256": "5454fe7e0ba25ce8f2b7b7ebffd5cfbb34b13c56ed534839ab96e808b37437a2",
+      "complete": true
+    }
+  ],
+  "concurrent_wall_s": 34.517,
+  "concurrent_end_to_end_aggregate_tok_s": 29.67
+}
