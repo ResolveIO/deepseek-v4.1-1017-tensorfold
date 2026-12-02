@@ -26,3 +26,10 @@ Zig/q28 engine, stock vLLM, or a cooperative overlay without a separate experime
 
 Stop after the requested setup/verification stage. This public hardware recipe
 does not inherit ResolveIO application QA, npm pinning or DSH release tasks.
+
+<!-- resolveio-fixture-flags:v1 -->
+## Environment flags and Mongo fixture flags
+
+- Do not introduce environment-variable flags to toggle behavior unless the user specifically requests them. Standard runtime configuration, credentials, and deployment identity still belong in their existing configuration sources.
+- Every persisted data fixture, including seeds, migrations, backfills, and corrections, must automatically run through the normal fixture loader in its intended environment and create its own uniquely keyed Mongo fixture flag once. Use an atomic upsert with `$setOnInsert` and a unique key, and skip completed work on later startups. Commit the flag and the repair in the same transaction when possible. For batched work, keep progress resumable and mark the flag complete only after verifying success. Failed work must remain retryable. An explicitly requested environment flag never replaces the Mongo fixture flag.
+<!-- /resolveio-fixture-flags -->
